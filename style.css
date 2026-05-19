@@ -1,0 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --navy: #0d2b55;
+    --blue: #1a4a8a;
+    --mid-blue: #2563b0;
+    --light-blue: #dce9f7;
+    --pale: #f0f5fb;
+    --white: #ffffff;
+    --text-dark: #0a1e3d;
+    --text-mid: #2d4a6e;
+    --text-muted: #5a7499;
+    --border: #b8d0eb;
+    --accent: #1a4a8a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--pale);
+    color: var(--text-dark);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+    background: var(--navy) !important;
+    border-bottom: 2px solid var(--mid-blue);
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    color: var(--white) !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 300;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    padding: 0.4rem 1rem !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--white) !important;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ─── HERO ─── */
+.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--mid-blue) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 10%;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.hero-greeting {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.hero-name {
+    color: var(--white);
+    font-size: clamp(4rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.hero-sub {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+.hero-img-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-img-wrap img {
+    width: min(380px, 90%);
+}
+
+/* ─── SECTION TITLE ─── */
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-blue);
+    margin-bottom: 0.4rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+}
+
+.title-line {
+    width: 48px;
+    height: 3px;
+    background: var(--mid-blue);
+    margin-bottom: 2rem;
+}
+
+/* ─── ABOUT ─── */
+.about-section {
+    background: var(--white);
+    padding: 5rem 0;
+}
+
+.about-img {
+    width: min(260px, 90%);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 0 auto;
+}
+
+.about-text {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 400;
+}
+
+/* ─── COLUMNS SECTION ─── */
+.columns-section {
+    background: var(--pale);
+    padding: 5rem 0;
+}
+
+.col-panel {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 1.8rem;
+    height: 100%;
+}
+
+.panel-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border-bottom: 2px solid var(--light-blue);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Skills grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.skill-chip {
+    background: var(--pale);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.skill-chip:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+/* Experience & Education cards */
+.item-card {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.9rem;
+    background: var(--pale);
+    border-radius: 0 4px 4px 0;
+}
+
+.item-role {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.item-org {
+    font-size: 0.82rem;
+    color: var(--mid-blue);
+    margin-top: 2px;
+}
+
+.item-date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.item-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+/* ─── CERTIFICATION ─── */
+.cert-section {
+    background: var(--white);
+    padding: 5rem 0;
+}
+
+.cert-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--pale);
+}
+
+.cert-card img {
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.cert-body {
+    padding: 1rem 1.25rem;
+}
+
+.cert-title {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+}
+
+.cert-link {
+    font-size: 0.8rem;
+    color: var(--mid-blue);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.4rem;
+}
+
+.cert-link:hover {
+    text-decoration: underline;
+}
+
+/* ─── PROJECTS ─── */
+.projects-section {
+    background: var(--pale);
+    padding: 5rem 0;
+}
+
+.btn-project {
+    display: block;
+    text-align: center;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+}
+
+.btn-project:hover {
+    background: var(--mid-blue);
+    color: var(--white);
+}
+
+/* ─── CONTACT ─── */
+.contact-section {
+    background: var(--navy);
+    padding: 3rem 0;
+}
+
+.contact-section .section-label {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-section .section-title {
+    color: var(--white);
+}
+
+.contact-section .title-line {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: rgba(255, 255, 255, 0.8);
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 2px;
+}
+
+.contact-value {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+    word-break: break-all;
+}
+
+/* Contact form */
+.contact-form {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 2rem;
+}
+
+.form-label-c {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 0.6rem 0.9rem;
+    color: var(--white);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+textarea.form-input {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.btn-send {
+    background: var(--white);
+    color: var(--navy);
+    border: none;
+    border-radius: 4px;
+    padding: 0.65rem 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-send:hover {
+    background: var(--light-blue);
+    transform: translateY(-1px);
+}
+
+/* ─── FOOTER ─── */
+footer {
+    background: var(--text-dark);
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+    .hero {
+        padding: 3rem 0 0;
+    }
+
+    .hero-img-wrap {
+        margin-top: 2rem;
+    }
+
+    .about-section,
+    .columns-section,
+    .cert-section,
+    .projects-section,
+    .contact-section {
+        padding: 3.5rem 0;
+    }
+
+    .col-panel {
+        margin-bottom: 1rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 1.25rem;
+    }
+}
