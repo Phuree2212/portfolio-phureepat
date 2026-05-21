@@ -7,13 +7,14 @@
     <link rel="icon" href="img/48756.jpg" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
     <title>PORTFOLIO PHUREEPAT</title>
 </head>
 
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg" style="top: 0; position: sticky; z-index: 999;">
         <div class="container-xl">
             <a class="navbar-brand" href="#">PORTFOLIO PHUREEPAT</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
@@ -21,12 +22,25 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarMain">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <a class="nav-link" href="#about" data-i18n="nav_about">About Me</a>
+                    <a class="nav-link" href="#skills" data-i18n="nav_skills">Skills</a>
+                    <a class="nav-link" href="#experience" data-i18n="nav_experience">Experience</a>
+                    <a class="nav-link" href="#education" data-i18n="nav_education">Education</a>
+                    <a class="nav-link" href="#projects" data-i18n="nav_projects">Projects</a>
+                    <a class="nav-link" href="#contact" data-i18n="nav_contact">Contact</a>
+                    <div class="dropdown ms-3">
+                        <button class="btn btn-bd-light dropdown-toggle p-1"
+                            style="color: rgba(255, 255, 255, 0.75) !important" id="bd-versions"
+                            data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-globe" style="color: rgba(255, 255, 255, 0.75) !important"></i>
+                            <span id="change-language" class="d-inline"
+                                style="color: rgba(255, 255, 255, 0.75) !important">EN</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-versions" style="max-width: 50px;">
+                            <li onclick="changeLanguage('th')"><button class="dropdown-item">ไทย</button></li>
+                            <li onclick="changeLanguage('en')"><button class="dropdown-item">English</button></li>
+                        </ul>
+                    </div>
                 </ul>
             </div>
         </div>
@@ -39,9 +53,10 @@
             <div class="container-xl">
                 <div class="row align-items-center">
                     <div class="col-lg-6 col-md-7">
-                        <h1 class="hero-name">Hi, I'm Phureepat</h1>
-                        <p class="hero-sub">This is my portfolio</p>
-                        <a href="resume/resume.pdf" target="_blank" class="btn btn-warning">View Resume</a>
+                        <h1 class="hero-name" data-i18n="hero_name">Hi, I'm Phureepat</h1>
+                        <p class="hero-sub" data-i18n="hero_sub">Software Developer & Programmer Passionate about building websites and software solutions.</p>
+                        <a href="resume/resume.pdf" target="_blank" class="btn btn-warning" data-i18n="view_resume">View
+                            Resume</a>
                     </div>
                     <div class="col-lg-6 col-md-5 hero-img-wrap">
                         <img src="img/me.png" alt="Phureepat">
@@ -58,10 +73,10 @@
                         <img src="img/48756.jpg" alt="Phureepat" class="about-img">
                     </div>
                     <div class="col-md-9">
-                        <p class="section-label">Introduction</p>
-                        <h2 class="section-title">About Me</h2>
+                        <p class="section-label" data-i18n="section_label">Introduction</p>
+                        <h2 class="section-title" data-i18n="section_title">About Me</h2>
                         <div class="title-line"></div>
-                        <p class="about-text">
+                        <p class="about-text" data-i18n="about_text">
                             Motivated and fast-learning person with skills in web and software development,
                             including PHP, JavaScript, NodeJS, MySQL, Microsoft Access, and Visual Basic.
                             Experienced in UI/UX design using Figma. Able to work both independently and as part
@@ -81,7 +96,7 @@
                     <!-- Skills -->
                     <div class="col-lg-4 col-md-12">
                         <div class="col-panel">
-                            <div class="panel-title">Skills</div>
+                            <div class="panel-title" data-i18n="header_skills">Skills</div>
                             <div class="skills-grid">
                                 <div class="skill-chip">HTML / CSS</div>
                                 <div class="skill-chip">JavaScript</div>
@@ -100,20 +115,29 @@
                     <!-- Experience -->
                     <div class="col-lg-4 col-md-6" id="experience">
                         <div class="col-panel">
-                            <div class="panel-title">Experience</div>
+                            <div class="panel-title" data-i18n="header_experience">Experience</div>
                             <div class="item-card">
-                                <div class="item-role">Computer Technician (Intern & Worked)</div>
-                                <div class="item-org">Advice Angthong Co., Ltd.</div>
-                                <div class="item-date">Jun 2025 – May 2026</div>
-                                <div class="item-desc">A total of 1 year of internship and work experience, with
+                                <div class="item-role" data-i18n="exp_item_position">Computer Technician (Intern &
+                                    Worked)</div>
+                                <div class="item-org" data-i18n="exp_item_location">Advice Angthong Co., Ltd.</div>
+                                <div class="item-date" data-i18n="exp_item_date">Jun 2025 – May 2026</div>
+                                <div class="item-desc" >
+                                    <span data-i18n="exp_item_detail">
+                                        A total of 1 year of internship and
+                                    work experience, with
                                     responsibilities including:
+                                    </span>
                                     <ul>
-                                        <li>Repairing computers and laptops, including disassembly, assembly, and
+                                        <li data-i18n="exp_item_detail_1">Repairing computers and laptops, including
+                                            disassembly, assembly, and
                                             hardware upgrades</li>
-                                        <li>Configuring Network Router, Switch, and CCTV systems</li>
-                                        <li>Providing on-site technical support services within the province and other
+                                        <li data-i18n="exp_item_detail_2">Configuring Network Router, Switch, and CCTV
+                                            systems</li>
+                                        <li data-i18n="exp_item_detail_3">Providing on-site technical support services
+                                            within the province and other
                                             provinces</li>
-                                        <li>Troubleshooting Hardware and Software issues such as drivers, printers,
+                                        <li data-i18n="exp_item_detail_4">Troubleshooting Hardware and Software issues
+                                            such as drivers, printers,
                                             operating systems, and basic applications</li>
                                     </ul>
                                 </div>
@@ -124,18 +148,19 @@
                     <!-- Education -->
                     <div class="col-lg-4 col-md-6" id="education">
                         <div class="col-panel">
-                            <div class="panel-title">Education</div>
+                            <div class="panel-title" data-i18n="header_education">Education</div>
                             <div class="item-card">
-                                <div class="item-role">Diploma in Digital Business Technology</div>
-                                <div class="item-org">Angthong Technical College</div>
-                                <div class="item-date">2024 - 2026</div>
-                                <div class="item-desc" style="font-size: 1.2rem;">GPA 3.94</div>
+                                <div class="item-role" data-i18n="edu_level">Diploma in Digital Business Technology
+                                </div>
+                                <div class="item-org" data-i18n="edu_school">Angthong Technical College</div>
+                                <div class="item-date" data-i18n="edu_date">2024 - 2026</div>
+                                <div class="item-desc" data-i18n="edu_gpa" style="font-size: 1.2rem;">GPA 3.94</div>
                             </div>
                             <div class="item-card">
-                                <div class="item-role">Certificate in Business Computer</div>
-                                <div class="item-org">Angthong Technical College</div>
-                                <div class="item-date">2021 - 2023</div>
-                                <div class="item-desc" style="font-size: 1.2rem;">GPA 3.71</div>
+                                <div class="item-role" data-i18n="edu_level_1">Certificate in Business Computer</div>
+                                <div class="item-org" data-i18n="edu_school_1">Angthong Technical College</div>
+                                <div class="item-date" data-i18n="edu_date_1">2021 - 2023</div>
+                                <div class="item-desc" data-i18n="edu_gpa_1" style="font-size: 1.2rem;">GPA 3.71</div>
                             </div>
                         </div>
                     </div>
@@ -147,18 +172,18 @@
         <!-- CERTIFICATION -->
         <section class="cert-section">
             <div class="container-xl">
-                <p class="section-label">Achievements</p>
-                <h2 class="section-title">Certification</h2>
+                <p class="section-label" data-i18n="section_achievement">Achievements</p>
+                <h2 class="section-title" data-i18n="header_certification">Certification</h2>
                 <div class="title-line"></div>
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="cert-card">
                             <img src="img/cert1.png" alt="Certification 1">
                             <div class="cert-body">
-                                <p class="cert-title">Participated in the Digital Business Innovation Skills Competition
+                                <p class="cert-title"  data-i18n="cert_title_1">Participated in the Digital Business Innovation Skills Competition
                                     in 2025.</p>
                                 <a href="http://www2.chainat.ac.th/vecskills/my_cert_college_show_l3.php?y_id=2568&l_id=3&p_id=15&s_id=1&c_id=1315016101&ch_id=1315016101"
-                                    target="_blank" class="cert-link">View Source →</a>
+                                    target="_blank" class="cert-link" data-i18n="view_source">View Source →</a>
                             </div>
                         </div>
                     </div>
@@ -166,10 +191,10 @@
                         <div class="cert-card">
                             <img src="img/cert2.png" alt="Certification 2">
                             <div class="cert-body">
-                                <p class="cert-title">2nd runner-up award in the 2023 Regional Motion Graphics Media
+                                <p class="cert-title" data-i18n="cert_title_2">2nd runner-up award in the 2023 Regional Motion Graphics Media
                                     Development Competition.</p>
                                 <a href="http://www2.chainat.ac.th/vecskills/my_cert_college_show2.php?y_id=2566&l_id=2&p_id=71&s_id=1&c_id=1315016101"
-                                    target="_blank" class="cert-link">View Source →</a>
+                                    target="_blank" class="cert-link" data-i18n="view_source">View Source →</a>
                             </div>
                         </div>
                     </div>
@@ -180,18 +205,18 @@
         <!-- PROJECTS -->
         <section class="projects-section" id="projects">
             <div class="container-xl">
-                <p class="section-label">Work</p>
-                <h2 class="section-title">Projects</h2>
+                <p class="section-label" data-i18n="section_work">Work</p>
+                <h2 class="section-title" data-i18n="header_projects">Projects</h2>
                 <div class="title-line"></div>
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="cert-card">
                             <img src="img/projects1.png" alt="Certification 1">
                             <div class="cert-body">
-                                <p class="cert-title">Alumni Business Computer bond Website – Angthong Technical
+                                <p class="cert-title" data-i18n="project_title_1">Alumni Business Computer bond Website – Angthong Technical
                                     College</p>
 
-                                <p>
+                                <p data-i18n="project_desc_1">
                                     The “Alumni Business Computer bond Website – Angthong Technical College”
                                     is a web-based system developed as a central platform for current students and
                                     alumni
@@ -204,7 +229,7 @@
                                     The website was developed using PHP, MySQL, CSS, HTML, and JavaScript.
                                 </p>
                                 <a href="https://alumni-business-computer-attc.free.nf/public/" target="_blank"
-                                    class="cert-link">View Project →</a>
+                                    class="cert-link" data-i18n="view_project">View Project →</a>
                             </div>
                         </div>
                     </div>
@@ -213,9 +238,9 @@
                             <img src="https://wallpapers.com/images/featured/apartment-bbiy2mat3yd31d3t.jpg"
                                 alt="Certification 2">
                             <div class="cert-body">
-                                <p class="cert-title">Teepakhealjai</p>
+                                <p class="cert-title" data-i18n="project_title_2">Teepakhealjai</p>
 
-                                <p>
+                                <p data-i18n="project_desc_2">
                                     Teepakhealjai is a real estate website developed as a platform for condominium
                                     recommendations and property brokerage services in various locations. The website
                                     focuses on presenting information about condominiums, rooms, and real estate
@@ -225,7 +250,7 @@
 
                                     The website was developed using WordPress, PHP, and MySQL.
                                 </p>
-                                <a href="https://www.teepakhealjai.com/" target="_blank" class="cert-link">View Project
+                                <a href="https://www.teepakhealjai.com/" target="_blank" class="cert-link" data-i18n="view_project">View Project
                                     →</a>
                             </div>
                         </div>
@@ -237,7 +262,7 @@
         <!-- CONTACT -->
         <section class="contact-section" id="contact">
             <div class="container-xl">
-                <h2 class="section-title">Contact</h2>
+                <h2 class="section-title" data-i18n="header_contact">Contact</h2>
                 <div class="title-line"></div>
 
                 <div class="contact-grid">
@@ -289,6 +314,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
